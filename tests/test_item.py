@@ -14,10 +14,11 @@ def test_calculate_total_price():
 
 
 def test_apply_discount():
-    item = Item("Смартфон", 10000, 20)
     Item.pay_rate = 0.8
+    item = Item("Смартфон", 10000, 20)
     item.apply_discount()
     assert item.price == 8000.0
+    Item.pay_rate = 1.0
 
 
 def test_pay_rate_default():
