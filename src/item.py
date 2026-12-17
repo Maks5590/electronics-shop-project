@@ -70,3 +70,13 @@ class Item:
         if '.' in string:
             return int(float(string))
         return int(string)
+
+
+
+    def __repr__(self) -> str:
+        """Формальное представление объекта (для разработчика)."""
+        return f"Item('{self.__name}', {self.price}, {self.quantity})"
+
+    def __str__(self) -> str:
+        """Неформальное представление объекта (для пользователя)."""
+        return self.__name
