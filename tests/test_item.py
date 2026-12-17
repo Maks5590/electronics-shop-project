@@ -32,3 +32,36 @@ def test_item_all_list():
     assert len(Item.all) == 2
     assert item1 in Item.all
     assert item2 in Item.all
+
+
+def test_name_setter_short():
+    item = Item("Телефон", 5000, 10)
+    item.name = "Смартфон"
+    assert item.name == "Смартфон"
+
+
+def test_name_setter_long():
+    item = Item("Телефон", 5000, 10)
+    item.name = "СуперСмартфон"
+    assert item.name == "СуперСмар"
+
+
+def test_string_to_number_int():
+    assert Item.string_to_number("5") == 5
+
+
+def test_string_to_number_float():
+    assert Item.string_to_number("5.0") == 5
+
+
+def test_string_to_number_float_with_decimal():
+    assert Item.string_to_number("5.5") == 5
+
+
+def test_instantiate_from_csv():
+    Item.all = []
+    Item.instantiate_from_csv()
+    assert len(Item.all) == 5
+    assert Item.all[0].name == "Смартфон"
+    assert Item.all[0].price == 100
+    assert Item.all[0].quantity == 1
