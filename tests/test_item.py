@@ -65,3 +65,14 @@ def test_instantiate_from_csv():
     assert Item.all[0].name == "Смартфон"
     assert Item.all[0].price == 100
     assert Item.all[0].quantity == 1
+
+
+
+def test_repr():
+    item = Item("Смартфон", 10000, 20)
+    assert repr(item) == "Item('Смартфон', 10000, 20)"
+
+
+def test_str():
+    item = Item("Смартфон", 10000, 20)
+    assert str(item) == "Смартфон"
