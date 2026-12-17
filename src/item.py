@@ -2,12 +2,12 @@ import csv
 
 
 class Item:
-    """Класс для представления товара в магазине."""
+    """Class for representing a product in the store."""
     pay_rate = 1.0
     all = []
 
     def __init__(self, name: str, price: float, quantity: int) -> None:
-        """Создание экземпляра класса Item."""
+        """Create an instance of the Item class."""
         self.__name = name
         self.price = price
         self.quantity = quantity
@@ -15,28 +15,28 @@ class Item:
 
     @property
     def name(self):
-        """Геттер для приватного атрибута name."""
+        """Getter for the private name attribute."""
         return self.__name
 
     @name.setter
     def name(self, value: str):
-        """Сеттер с обрезкой до 10 символов."""
+        """Setter that trims the name to 10 characters."""
         if len(value) <= 10:
             self.__name = value
         else:
             self.__name = value[:10]
 
     def calculate_total_price(self) -> float:
-        """Общая стоимость товара."""
+        """Total price of the product."""
         return self.price * self.quantity
 
     def apply_discount(self) -> None:
-        """Применяет скидку."""
+        """Apply the discount."""
         self.price = self.price * self.pay_rate
 
     @classmethod
     def instantiate_from_csv(cls, path):
-        """Инициализирует экземпляры данными из файла по пути path."""
+        """Initialize instances from a CSV file by path."""
         cls.all = []
         with open(path, 'r', encoding='windows-1251') as file:
             reader = csv.DictReader(file)
@@ -49,21 +49,21 @@ class Item:
 
     @staticmethod
     def string_to_number(string: str) -> int:
-        """Возвращает число из числа-строки."""
+        """Return a number from a number-string."""
         if '.' in string:
             return int(float(string))
         return int(string)
 
     def __add__(self, other):
-        """Сложение по количеству товара в магазине."""
+        """Addition by quantity in the store."""
         if not isinstance(other, Item):
-            raise TypeError('Складывать можно только с Item или Phone')
+            raise TypeError('Can only add Item or Phone')
         return self.quantity + other.quantity
 
     def __repr__(self) -> str:
-        """Формальное представление объекта."""
+        """Formal representation of the object."""
         return f"Item('{self.__name}', {self.price}, {self.quantity})"
 
     def __str__(self) -> str:
-        """Неформальное представление объекта."""
+        """Informal representation of the object."""
         return self.__name
