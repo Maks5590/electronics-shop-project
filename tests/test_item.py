@@ -34,6 +34,7 @@ def test_item_all_list():
     item2 = Item("Планшет", 15000, 3)
     assert len(Item.all) == 2
     assert item1 in Item.all
+    assert item2 in Item.all
 
 
 def test_name_setter_short():
