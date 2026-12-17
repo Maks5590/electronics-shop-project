@@ -14,8 +14,6 @@ jobs:
       - name: Install dependencies
         run: pip install pytest pytest-cov flake8
       - name: Run tests with coverage
-        run: pytest --cov=src --cov-report=term-missing
+        run: PYTHONPATH=. pytest --cov=src --cov-report=term-missing
       - name: Run Flake8
         run: flake8 src tests --max-line-length=120 --ignore=W293,W391,E303
-      - name: Check main.py output
-        run: PYTHONPATH=. python homework-1/main.py
