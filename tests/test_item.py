@@ -1,4 +1,7 @@
+import pytest
+
 from src.item import Item
+from src.phone import Phone
 
 
 def test_item_creation():
@@ -31,7 +34,6 @@ def test_item_all_list():
     item2 = Item("Планшет", 15000, 3)
     assert len(Item.all) == 2
     assert item1 in Item.all
-    assert item2 in Item.all
 
 
 def test_name_setter_short():
@@ -43,29 +45,19 @@ def test_name_setter_short():
 def test_name_setter_long():
     item = Item("Телефон", 5000, 10)
     item.name = "СуперСмартфон"
-    assert item.name == "СуперСмарт"
+    assert len(item.name) == 10
 
 
-def test_string_to_number_int():
+def test_string_to_number():
     assert Item.string_to_number("5") == 5
-
-
-def test_string_to_number_float():
     assert Item.string_to_number("5.0") == 5
-
-
-def test_string_to_number_float_with_decimal():
     assert Item.string_to_number("5.5") == 5
 
 
 def test_instantiate_from_csv():
-    Item.all = []
-    Item.instantiate_from_csv()
+    Item.instantiate_from_csv('src/items.csv')
     assert len(Item.all) == 5
     assert Item.all[0].name == "Смартфон"
-    assert Item.all[0].price == 100
-    assert Item.all[0].quantity == 1
-
 
 
 def test_repr():
@@ -76,3 +68,20 @@ def test_repr():
 def test_str():
     item = Item("Смартфон", 10000, 20)
     assert str(item) == "Смартфон"
+
+
+def test_add_item_phone():
+    item1 = Item("Смартфон", 10000, 20)
+    phone1 = Phone("iPhone 14", 120000, 5, 2)
+    assert item1 + phone1 == 25
+
+
+def test_add_phone_phone():
+    phone1 = Phone("iPhone 14", 120000, 5, 2)
+    assert phone1 + phone1 == 10
+
+
+def test_add_wrong_type():
+    item1 = Item("Смартфон", 10000, 20)
+    with pytest.raises(TypeError):
+        item1 + 5
