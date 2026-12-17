@@ -43,7 +43,7 @@ def test_name_setter_short():
 def test_name_setter_long():
     item = Item("Телефон", 5000, 10)
     item.name = "СуперСмартфон"
-    assert item.name == "СуперСмар"
+    assert item.name == "СуперСмарт"
 
 
 def test_string_to_number_int():
