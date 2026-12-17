@@ -1,3 +1,6 @@
+import csv
+
+
 class Item:
     """
     Класс для представления товара в магазине.
@@ -13,10 +16,23 @@ class Item:
         :param price: Цена за единицу товара.
         :param quantity: Количество товара в магазине.
         """
-        self.name = name
+        self.__name = name
         self.price = price
         self.quantity = quantity
         Item.all.append(self)
+
+    @property
+    def name(self):
+        """Геттер для приватного атрибута name."""
+        return self.__name
+
+    @name.setter
+    def name(self, value: str):
+        """Сеттер для приватного атрибута name с проверкой длины."""
+        if len(value) <= 10:
+            self.__name = value
+        else:
+            self.__name = value[:10]
 
     def calculate_total_price(self) -> float:
         """
@@ -31,3 +47,26 @@ class Item:
         Применяет установленную скидку для конкретного товара.
         """
         self.price = self.price * self.pay_rate
+
+    @classmethod
+    def instantiate_from_csv(cls):
+        """
+        Инициализирует экземпляры класса Item данными из файла items.csv.
+        """
+        with open('src/items.csv', 'r', encoding='windows-1251') as file:
+            reader = csv.DictReader(file)
+            for row in reader:
+                cls(
+                    name=row['name'],
+                    price=cls.string_to_number(row['price']),
+                    quantity=cls.string_to_number(row['quantity'])
+                )
+
+    @staticmethod
+    def string_to_number(string: str):
+        """
+        Возвращает число из числа-строки.
+        """
+        if '.' in string:
+            return int(float(string))
+        return int(string)
