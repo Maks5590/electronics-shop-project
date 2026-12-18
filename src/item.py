@@ -1,6 +1,11 @@
 import csv
 
 
+class InstantiateCSVError(Exception):
+    """Custom exception for corrupted CSV file."""
+    pass
+
+
 class Item:
     """Class for representing a product in the store."""
     pay_rate = 1.0
@@ -35,17 +40,22 @@ class Item:
         self.price = self.price * self.pay_rate
 
     @classmethod
-    def instantiate_from_csv(cls, path):
+    def instantiate_from_csv(cls, path='src/items.csv'):
         """Initialize instances from a CSV file by path."""
-        cls.all = []
-        with open(path, 'r', encoding='windows-1251') as file:
-            reader = csv.DictReader(file)
-            for row in reader:
-                cls(
-                    name=row['name'],
-                    price=cls.string_to_number(row['price']),
-                    quantity=cls.string_to_number(row['quantity'])
-                )
+        try:
+            cls.all = []
+            with open(path, 'r', encoding='windows-1251') as file:
+                reader = csv.DictReader(file)
+                for row in reader:
+                    cls(
+                        name=row['name'],
+                        price=cls.string_to_number(row['price']),
+                        quantity=cls.string_to_number(row['quantity'])
+                    )
+        except FileNotFoundError:
+            raise FileNotFoundError('Отсутствует файл item.csv')
+        except KeyError:
+            raise InstantiateCSVError('Файл item.csv поврежден')
 
     @staticmethod
     def string_to_number(string: str) -> int:
