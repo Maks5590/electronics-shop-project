@@ -7,14 +7,14 @@ class LanguageMixin:
     @property
     def language(self):
         """Getter for language."""
-        return self.__language
+        return self._language
 
     def change_lang(self):
         """Switch between EN and RU."""
-        if self.__language == 'EN':
-            self.__language = 'RU'
+        if self._language == 'EN':
+            self._language = 'RU'
         else:
-            self.__language = 'EN'
+            self._language = 'EN'
 
 
 class Keyboard(LanguageMixin, Item):
@@ -23,7 +23,7 @@ class Keyboard(LanguageMixin, Item):
     def __init__(self, name: str, price: float, quantity: int) -> None:
         """Create a Keyboard instance."""
         super().__init__(name, price, quantity)
-        self.__language = 'EN'
+        self._language = 'EN'
 
     def __repr__(self):
         """Formal representation."""
