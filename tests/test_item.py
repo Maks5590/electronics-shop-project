@@ -77,6 +77,27 @@ def test_add_item_phone():
     assert item1 + phone1 == 25
 
 
+
+def test_file_not_found():
+    import pytest
+    with pytest.raises(FileNotFoundError, match='Отсутствует файл item.csv'):
+        Item.instantiate_from_csv('nonexistent.csv')
+
+
+def test_corrupted_csv():
+    import pytest
+    import tempfile
+    import os
+    with tempfile.NamedTemporaryFile(mode='w', suffix='.csv', delete=False) as f:
+        f.write('name,price\n')
+        f.write('Телефон,10000\n')
+        temp_path = f.name
+    try:
+        with pytest.raises(InstantiateCSVError, match='Файл item.csv поврежден'):
+            Item.instantiate_from_csv(temp_path)
+    finally:
+        os.remove(temp_path)
+
 def test_add_phone_phone():
     phone1 = Phone("iPhone 14", 120000, 5, 2)
     assert phone1 + phone1 == 10
